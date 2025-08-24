@@ -1,0 +1,89 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <div class="card">
+            <h1>Hi crush❤️❤️🫶</h1>
+            <p class="">I was wondering if you like to go on movie with me next next week Sunday?</p>
+            <div class="btn">
+                <button class="yes" id="yesBtn">Yes!🫶🎉🍿</button>
+                <button class="no" id="noBtn">No! 🥲☹️</button>
+            </div>
+            <div id="response"></div>
+        </div>
+    </body>
+    <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const response = document.getElementById('response');
+       const yesImages = [
+        'https://c.tenor.com/HwkPm6f1yzIAAAAd/tenor.gif',
+        'https://c.tenor.com/UkIHYX3egbMAAAAd/tenor.gif'
+       ]
+       const noImages = [
+        'https://media.tenor.com/p_z87nXtA4UAAAAi/skeptical-suspicious.gif',
+        'https://c.tenor.com/Z3YsMnVbkgsAAAAC/tenor.gif',
+        'https://c.tenor.com/rsq2LxLnwrMAAAAC/tenor.gif',
+        'https://media.tenor.com/wQZ5oUfImrEAAAAj/van-khanh.gif',
+        'https://media.tenor.com/d9PoZm99CTgAAAAM/sadcat-crying-cat.gif',
+        'https://media.tenor.com/PNbyJa1BIPgAAAA1/sad-dogge.webp'
+       ]
+       let noClickCount = 0;
+
+       yesBtn.addEventListener('click', () => {
+      response.textContent = 'Yan ganyan dapat bawa ltumangi ! Mwahhh 🎬❤️';
+      yesBtn.disabled = true;
+      noBtn.disabled = true;
+
+      // Show all yes images
+      yesImages.forEach((src, index) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = 'random-image';
+        img.style.top = (50 + index * 90) + 'px';
+        img.style.left = (50 + index * 90) + 'px';
+        document.body.appendChild(img);
+      });
+    });
+
+        noBtn.addEventListener("click" , (e) => {
+        noClickCount++;
+        const img = document.createElement('img');
+        img.src = noImages[Math.floor(Math.random() * noImages.length)];
+        img.className = 'random-image';
+        img.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        img.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+        document.body.appendChild(img);
+
+        if(noClickCount >= 20){
+        noBtn.textContent = 'Okay, Yes 🍿';
+        noBtn.classList.remove('no');
+        noBtn.classList.add('yes');
+        noBtn.disabled = false;
+        noBtn.addEventListener('click', () => {
+          response.textContent = 'Finally! Movie date it is! 🎬❤️';
+          yesBtn.disabled = true;
+          noBtn.disabled = true;
+
+   
+        }, { once: true });
+      }
+       });
+    </script>
+<style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { display: grid; place-items: center; min-height: 100dvh; margin: 0; background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%); position: relative; }
+    .card { width: 100%; max-width: 400px; background: #ffffffcc; color: #111827; padding: 28px; border-radius: 24px; box-shadow: 0 15px 40px rgba(0,0,0,.3); text-align: center; }
+    h1 { margin: 0 0 12px; font-size: 1.5rem; color: #ef4444; }
+    p { font-size: 1rem; margin: 8px 0 20px; color: #374151; }
+    .row { display: flex; justify-content: center; margin-top: 20px; gap: 20px; }
+    button { cursor: pointer; padding: 12px 20px; border-radius: 12px; border: 0; background: #ef4444; color: white; font-weight: 600; font-size: 1rem; transition: transform 0.2s; }
+    button:hover { transform: scale(1.05); }
+    .yes { background: #10b981; }
+    .no { background: #ef4444; }
+    #response { margin-top: 20px; font-size: 1.1rem; color: #111827; }
+    .random-image { position: absolute; width: 80px; height: 80px; object-fit: cover; border-radius: 12px; }
+  </style>
+</html>
